@@ -61,4 +61,7 @@ describe('typeIs', () => {
   it('should return the same type as input if the type is not normalized', () => {
     expect(typeIs('text/html', 'file.html')).toBe('file.html')
   })
+  it('should return false when an extension without a slash has no known mime type', () => {
+    expect(typeIs('text/html', 'thisextensiondoesnotexist')).toBe(false)
+  })
 })
